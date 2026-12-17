@@ -115,24 +115,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Switch ref to develop after eea/eea.api.dataconnector#116 merges.
-      - name: Checkout eea.api.dataconnector
-        uses: actions/checkout@v4
-        with:
-          repository: eea/eea.api.dataconnector
-          ref: feature-310349-entity-resolver
-          path: _deps/eea.api.dataconnector
-
       - name: Run Plone 6 test suite with coverage
         run: |
-          mkdir -p "${{ runner.temp }}/virtualpages" "${{ runner.temp }}/dataconnector" "${{ runner.temp }}/coverage"
+          mkdir -p "${{ runner.temp }}/virtualpages" "${{ runner.temp }}/coverage"
           cp -a . "${{ runner.temp }}/virtualpages/"
-          rm -rf "${{ runner.temp }}/virtualpages/_deps"
-          cp -a _deps/eea.api.dataconnector/. "${{ runner.temp }}/dataconnector/"
           docker run --rm \
-            -e DEVELOP="src/eea.virtualpages src/eea.api.dataconnector" \
+            -e DEVELOP="src/eea.virtualpages" \
             -v "${{ runner.temp }}/virtualpages:/app/src/eea.virtualpages" \
-            -v "${{ runner.temp }}/dataconnector:/app/src/eea.api.dataconnector" \
             -v "${{ runner.temp }}/coverage:/app/coverage" \
             eeacms/plone-test:6
 

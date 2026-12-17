@@ -1,8 +1,10 @@
 Changelog
 =========
 
-1.1-dev0 - (unreleased)
+2.0-dev0 - (unreleased)
 ---------------------------
+* Change: Require ``eea.api.dataconnector>=14.0`` (refs #310349).
+  [eea]
 * Fix: Include ``eea.api.dataconnector`` ZCML before conditional registrations,
   catch all non-``ConflictError`` failures on container auto-expand, send an
   empty ``Allow`` header on virtual-page 405 responses for
